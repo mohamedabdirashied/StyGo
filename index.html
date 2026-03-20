@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayGo | Find Your Perfect Stay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary-orange: #f4a261;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-orange {
+            background-color: var(--primary-orange);
+            color: #000;
+            transition: all 0.3s ease;
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .destination-card {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .destination-card:hover {
+            transform: scale(1.03);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #333;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        .faq-item.active i {
+            transform: rotate(180deg);
+        }
+
+        .big-footer-text {
+            font-size: clamp(5rem, 20vw, 25rem);
+            font-weight: 800;
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+            color: #fff;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="text-3xl font-extrabold tracking-tighter">StayGo</div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-300">
+                <a href="#" class="hover:text-white transition">Explore Hotels</a>
+                <a href="#" class="hover:text-white transition">Deals & Offers</a>
+                <a href="#" class="hover:text-white transition">Destinations</a>
+            </div>
+            <button class="btn-orange px-6 py-2 rounded-full text-sm font-bold">Sign In</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex flex-col justify-end pb-32 px-6 hero-bg">
+        <div class="max-w-7xl mx-auto w-full">
+            <h1 class="text-5xl md:text-7xl font-bold mb-8 max-w-2xl leading-tight">
+                Find Your Perfect Stay at the Best Price
+            </h1>
+            
+            <div class="bg-white/10 backdrop-blur-md p-2 rounded-2xl flex flex-col md:flex-row gap-2 max-w-3xl border border-white/20">
+                <input type="text" placeholder="Search Hotel" class="bg-transparent text-white px-6 py-4 flex-grow focus:outline-none placeholder:text-gray-400">
+                <button class="btn-orange px-10 py-4 rounded-xl font-bold">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="py-32 px-6 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+            <div>
+                <span class="text-gray-500 font-bold text-sm uppercase tracking-widest block mb-4">Our Story</span>
+                <p class="text-gray-400 text-sm max-w-sm mb-8">
+                    Trusted by over <span class="text-white font-bold">10 million travelers</span> worldwide, we are proud to deliver hotel stays with an average rating of 4.8. Your comfort and satisfaction are always our top priority.
+                </p>
+                <button class="group flex items-center space-x-3 bg-white/5 px-6 py-3 rounded-full hover:bg-white/10 transition border border-white/10">
+                    <span class="font-semibold">Learn More</span>
+                    <div class="w-8 h-8 rounded-full bg-orange-400 flex items-center justify-center text-black group-hover:scale-110 transition">
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </div>
+                </button>
+            </div>
+            <div>
+                <h2 class="text-4xl md:text-6xl font-medium leading-tight text-white">
+                    From city escapes to <span class="text-gray-500 italic">beachside retreats</span>, we connect you with hotels that fit your lifestyle wherever the journey takes you.
+                </h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amazing Destinations -->
+    <section class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-12">
+                <h3 class="text-4xl font-bold">Our most Amazing <br> Destination</h3>
+                <button class="flex items-center space-x-2 text-gray-400 hover:text-white transition">
+                    <span>Explore Now</span>
+                    <div class="w-8 h-8 rounded-full bg-orange-400 text-black flex items-center justify-center">
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </div>
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Large Card 1 -->
+                <div class="destination-card relative h-[450px] rounded-[2rem] overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80" alt="Vista" class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black/80 to-transparent">
+                        <h4 class="text-3xl font-bold">Vista Grand Suites</h4>
+                        <div class="flex items-center space-x-4 mt-2 text-sm text-gray-300">
+                            <span><i class="fa-solid fa-location-dot mr-1"></i> Phuket, Thailand</span>
+                            <span><i class="fa-solid fa-star text-orange-400 mr-1"></i> 4.8 out of 5</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Large Card 2 -->
+                <div class="destination-card relative h-[450px] rounded-[2rem] overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80" alt="Resort" class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black/80 to-transparent">
+                        <h4 class="text-3xl font-bold">Ocean View Resort</h4>
+                        <div class="flex items-center space-x-4 mt-2 text-sm text-gray-300">
+                            <span><i class="fa-solid fa-location-dot mr-1"></i> Bali, Indonesia</span>
+                            <span><i class="fa-solid fa-star text-orange-400 mr-1"></i> 4.9 out of 5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ideal Destinations Carousel Style -->
+    <section class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center mb-10">
+                <h3 class="text-3xl font-bold">Discover Your Ideal Destination</h3>
+                <div class="flex space-x-3">
+                    <button class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center hover:bg-white/10"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="w-12 h-12 rounded-full bg-orange-400 text-black flex items-center justify-center hover:scale-110 transition"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Small Card 1 -->
+                <div class="destination-card group cursor-pointer">
+                    <div class="h-64 rounded-3xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=500&q=80" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h5 class="font-bold">City Center Apartments</h5>
+                            <p class="text-gray-500 text-sm">New York, USA</p>
+                        </div>
+                        <span class="font-bold">$150,000</span>
+                    </div>
+                </div>
+                <!-- Small Card 2 -->
+                <div class="destination-card group cursor-pointer">
+                    <div class="h-64 rounded-3xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=500&q=80" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h5 class="font-bold">Tropical Paradise Resort</h5>
+                            <p class="text-gray-500 text-sm">Maui, Hawaii</p>
+                        </div>
+                        <span class="font-bold">$110,000</span>
+                    </div>
+                </div>
+                <!-- Small Card 3 -->
+                <div class="destination-card group cursor-pointer">
+                    <div class="h-64 rounded-3xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=500&q=80" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h5 class="font-bold">Pinecone Lodge</h5>
+                            <p class="text-gray-500 text-sm">Lake Tahoe, California</p>
+                        </div>
+                        <span class="font-bold">$85,000</span>
+                    </div>
+                </div>
+                <!-- Small Card 4 -->
+                <div class="destination-card group cursor-pointer">
+                    <div class="h-64 rounded-3xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=500&q=80" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h5 class="font-bold">Lakeside Cabin</h5>
+                            <p class="text-gray-500 text-sm">Zermatt, Switzerland</p>
+                        </div>
+                        <span class="font-bold">$95,000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Brands -->
+    <section class="py-20 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="text-center text-gray-500 text-sm font-bold uppercase tracking-[0.3em] mb-12 italic">Trusted Stays, Seamless Booking Explore Now!</p>
+            <div class="flex flex-wrap justify-center items-center gap-12 opacity-50 grayscale hover:grayscale-0 transition-all duration-700">
+                <span class="text-2xl font-black italic tracking-tighter">BVLGARI</span>
+                <span class="text-2xl font-serif">Hilton</span>
+                <span class="text-2xl font-bold tracking-widest">ROSEWOOD</span>
+                <span class="text-2xl font-serif">Jumeirah</span>
+                <span class="text-2xl font-bold">KIMPTON</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Community Section -->
+    <section class="py-24 px-6">
+        <div class="max-w-4xl mx-auto bg-white/5 rounded-[3rem] p-12 border border-white/10 flex flex-col md:flex-row items-center gap-10">
+            <div class="flex -space-x-4">
+                <img src="https://i.pravatar.cc/100?u=1" class="w-24 h-24 rounded-full border-4 border-[#0a0a0a]">
+                <img src="https://i.pravatar.cc/100?u=2" class="w-24 h-24 rounded-full border-4 border-[#0a0a0a]">
+            </div>
+            <div class="flex-grow text-center md:text-left">
+                <h3 class="text-3xl font-bold mb-4">Join our community of travelers and experience unforgettable stays.</h3>
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <div class="bg-[#111] border border-white/10 px-6 py-3 rounded-full flex items-center space-x-3 w-full sm:w-auto">
+                        <span class="text-gray-400">support@staygo.com</span>
+                        <div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="py-24 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-20">
+            <div>
+                <span class="text-gray-500 font-bold text-sm uppercase mb-4 block">Testimonial</span>
+                <h2 class="text-4xl font-bold leading-tight mb-8">Here's what people have to say about working together. Real moments, real experiences, real feedback.</h2>
+                <div class="flex space-x-4">
+                    <button class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                    <button class="w-10 h-10 rounded-full bg-orange-400 text-black flex items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                </div>
+            </div>
+            <div class="relative">
+                <i class="fa-solid fa-quote-left text-8xl text-orange-400/20 absolute -top-10 -left-10"></i>
+                <h3 class="text-4xl font-bold italic mb-8">Exactly What We Needed — Smooth & Stress-Free!</h3>
+                <p class="text-gray-400 leading-relaxed mb-8">
+                    "The booking process was incredibly smooth, and the hotel was exactly as shown. Clean, comfortable, and located right where we needed. This platform made our vacation stress-free."
+                </p>
+                <div class="flex items-center space-x-4">
+                    <img src="https://i.pravatar.cc/50?u=4" class="w-12 h-12 rounded-full">
+                    <div>
+                        <p class="font-bold">Sarah Ahmed</p>
+                        <p class="text-xs text-gray-500">5 out of 5</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="py-24 px-6 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
+            <div>
+                <span class="text-gray-500 font-bold text-sm uppercase mb-4 block">FAQs</span>
+                <h2 class="text-5xl font-bold mb-6">Got Questions? <br> We're Here to Help.</h2>
+                <p class="text-gray-400 mb-10 max-w-sm">Find quick answers to common questions about booking, cancellations, payments, and more.</p>
+                <div class="relative h-64 rounded-3xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                        <button class="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center hover:scale-110 transition">
+                            <i class="fa-solid fa-play ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="space-y-2">
+                <div class="faq-item active p-6 group cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="text-lg font-bold">How do I find the best deals on StayGo?</h4>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </div>
+                    <div class="faq-answer mt-4 text-gray-400 leading-relaxed">
+                        We compare prices from hundreds of trusted travel sites in real-time to help you find the best deal for your ideal stay, whether it's a luxury resort or a cozy cabin.
+                    </div>
+                </div>
+                <div class="faq-item p-6 group cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="text-lg font-bold">Is it safe to book through StayGo?</h4>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </div>
+                    <div class="faq-answer mt-4 text-gray-400">
+                        Absolutely. We use industry-standard encryption and partner only with verified hotels and booking providers.
+                    </div>
+                </div>
+                <div class="faq-item p-6 group cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="text-lg font-bold">Can I cancel or change my reservation?</h4>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </div>
+                    <div class="faq-answer mt-4 text-gray-400">
+                        Most reservations can be modified. Policies vary by hotel, so please check the specific terms during booking.
+                    </div>
+                </div>
+                <div class="faq-item p-6 group cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="text-lg font-bold">Do I need an account to book?</h4>
+                        <i class="fa-solid fa-chevron-down transition-transform"></i>
+                    </div>
+                    <div class="faq-answer mt-4 text-gray-400">
+                        While not required, having an account helps you track bookings and receive exclusive member discounts.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Giant Footer CTA -->
+    <section class="py-32 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="relative rounded-[3rem] overflow-hidden bg-white/5 p-20 text-center border border-white/10">
+                <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80" class="absolute inset-0 w-full h-full object-cover opacity-20">
+                <div class="relative z-10">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-10">Discover Places You'll <br> Never Want to Leave</h2>
+                    <button class="btn-orange px-12 py-5 rounded-full text-xl font-bold">Plan Your Stay</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-20 bg-black">
+        <div class="max-w-7xl mx-auto px-6 pb-20 border-b border-white/10">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+                <div class="space-y-4">
+                    <p class="text-sm text-gray-500 font-medium">StayGo HQ</p>
+                    <p class="text-sm text-gray-400">
+                        45 Greenview Avenue, <br>
+                        New York, NY 10001, USA <br>
+                        Email: support@staygo.com <br>
+                        Phone: +1 (212) 555-0124
+                    </p>
+                </div>
+                <div class="flex flex-col space-y-4 text-sm text-gray-400">
+                    <a href="#" class="hover:text-white transition">Facebook</a>
+                    <a href="#" class="hover:text-white transition">Instagram</a>
+                    <a href="#" class="hover:text-white transition">Youtube</a>
+                </div>
+                <div class="flex flex-col space-y-4 text-sm text-gray-400">
+                    <a href="#" class="hover:text-white transition">Youtube</a>
+                    <a href="#" class="hover:text-white transition">Twitter</a>
+                    <a href="#" class="hover:text-white transition">LinkedIn</a>
+                </div>
+                <div class="flex flex-col space-y-4 text-sm text-gray-400">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Legal Disclaimer</a>
+                    <a href="#" class="hover:text-white transition">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-6 py-2 text-center select-none">
+            <div class="big-footer-text">StayGo</div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 py-8 flex justify-between text-xs text-gray-600 font-bold uppercase tracking-widest">
+            <p>&copy; 2024 STAYGO. ALL RIGHTS RESERVED</p>
+            <p>DESIGNED WITH PASSION</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFaq(element) {
+            // Close all other FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== element) {
+                    item.classList.remove('active');
+                }
+            });
+            // Toggle clicked FAQ
+            element.classList.toggle('active');
+        }
+
+        // Simple Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Apply classes for observing
+        document.querySelectorAll('section > div').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
